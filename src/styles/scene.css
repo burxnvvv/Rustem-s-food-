@@ -1,0 +1,495 @@
+/* ================= Сцены приготовления ================= */
+.cooking {
+  position: relative;
+  background: var(--ink);
+}
+
+.cooking__intro {
+  position: relative;
+  padding: clamp(80px, 14vh, 140px) var(--pad) clamp(40px, 8vh, 80px);
+  text-align: center;
+  overflow: hidden;
+}
+.cooking__intro .title-l {
+  margin: 18px auto 14px;
+  max-width: 15ch;
+}
+.cooking__intro p {
+  max-width: 44ch;
+  margin: 0 auto;
+  color: var(--muted);
+}
+.cooking__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 28px;
+}
+.cooking__nav a {
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid rgba(255, 244, 226, 0.16);
+  background: rgba(255, 244, 226, 0.04);
+  transition:
+    background 0.3s,
+    border-color 0.3s,
+    color 0.3s;
+}
+.cooking__nav a:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #1a0d00;
+}
+
+.scene {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 70% at 50% 110%, rgba(255, 138, 0, 0.18), transparent 60%),
+    linear-gradient(180deg, var(--ink) 0%, #211f1d 55%, #1d1b19 100%);
+  isolation: isolate;
+}
+.scene:nth-of-type(even) {
+  background:
+    radial-gradient(120% 70% at 50% 110%, rgba(77, 122, 90, 0.28), transparent 60%),
+    linear-gradient(180deg, #1b1d1a 0%, #1f2420 55%, #1a1c19 100%);
+}
+
+.scene__light {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: min(130vw, 1100px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(circle, rgba(255, 160, 40, 0.28), rgba(255, 110, 0, 0.08) 40%, transparent 66%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.scene__bgword {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  translate: 0 -50%;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(110px, 26vw, 360px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 244, 226, 0.09);
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.scene__hud {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--header-h) + 10px);
+  left: var(--pad);
+  right: var(--pad);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.scene__num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--orange);
+  line-height: 1;
+}
+.scene__num em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: 4px;
+}
+.scene__steps {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.scene__step {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 244, 226, 0.4);
+  transition: color 0.3s;
+}
+.scene__step span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.scene__step[data-on='1'] {
+  color: var(--cream);
+}
+.scene__step::after {
+  content: '';
+  grid-row: 2;
+  grid-column: 1;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 244, 226, 0.14);
+}
+.scene__step i {
+  grid-row: 2;
+  grid-column: 1;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--amber), var(--flame));
+  transform-origin: left;
+  transform: scaleX(0);
+  z-index: 1;
+}
+
+.scene__caption {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: calc(var(--header-h) + 54px);
+  height: 52px;
+  text-align: center;
+  pointer-events: none;
+}
+.scene__caption span {
+  position: absolute;
+  inset: 0;
+  font-family: var(--font-script);
+  font-weight: 700;
+  font-size: clamp(30px, 6vw, 46px);
+  line-height: 1.1;
+  color: var(--amber);
+  opacity: 0;
+  text-shadow: 0 6px 30px rgba(255, 120, 0, 0.35);
+}
+
+.scene__camera {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-top: calc(var(--header-h) + 60px);
+  will-change: transform;
+}
+
+.kitchen {
+  position: relative;
+  container-type: inline-size;
+  width: min(116vw, calc((100svh - var(--header-h) - 120px) * 800 / 720), 980px);
+  aspect-ratio: 800 / 720;
+}
+.kitchen__svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Финальная тарелка с настоящим фото блюда */
+.final-plate {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 64%;
+  height: calc(64% * 800 / 720);
+  border-radius: 50%;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.final-plate__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #efeeea 0 70%,
+    #f8f7f4 76%,
+    #4b3a2c 79.5%,
+    #3a2c20 80.5%,
+    #fbfaf7 82%,
+    #e9e7e2 92%,
+    #cfccc5 100%
+  );
+  box-shadow:
+    0 40px 90px -20px rgba(0, 0, 0, 0.7),
+    0 0 0 10px rgba(255, 138, 0, 0.9),
+    0 0 0 22px rgba(255, 138, 0, 0.12),
+    var(--shadow-warm);
+}
+.final-plate img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 84%;
+  height: 84%;
+  border-radius: 50%;
+}
+.final-plate__gloss {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.final-plate__shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.5) 50%, transparent 65%);
+  mix-blend-mode: soft-light;
+}
+.final-plate .plate-steam {
+  left: 50%;
+  top: 30%;
+}
+
+.scene__info {
+  position: absolute;
+  z-index: 4;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  text-align: center;
+}
+.scene__info > * {
+  opacity: 0;
+}
+.scene__kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.scene__info h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(26px, 7vw, 54px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.scene__serving {
+  color: var(--muted);
+  font-size: 14px;
+}
+.scene__price {
+  display: grid;
+  margin: 6px 0 10px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(24px, 6vw, 38px);
+  color: var(--orange);
+  line-height: 1.1;
+}
+.scene__price small {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  color: #9be3a9;
+  letter-spacing: 0.02em;
+}
+
+@media (max-height: 700px) and (orientation: portrait) {
+  .scene__serving {
+    display: none;
+  }
+  .scene__price {
+    margin: 2px 0 6px;
+  }
+}
+
+@media (min-width: 960px), (orientation: landscape) and (min-width: 560px) {
+  .scene__hud {
+    max-width: 760px;
+  }
+  .scene__camera {
+    padding-top: calc(var(--header-h) + 50px);
+  }
+  .scene__info {
+    left: auto;
+    right: 7vw;
+    bottom: auto;
+    top: 50%;
+    translate: 0 -50%;
+    width: min(380px, 34vw);
+    justify-items: start;
+    text-align: left;
+  }
+}
+@media (orientation: landscape) and (max-width: 959px) and (min-width: 560px) {
+  .scene__info {
+    right: 4vw;
+  }
+  .scene__info h3 {
+    font-size: clamp(22px, 4vw, 34px);
+  }
+  .scene__caption {
+    display: none;
+  }
+}
+
+/* Упрощённый режим: без закрепления и длинных анимаций */
+@media (prefers-reduced-motion: reduce) {
+  .scene {
+    height: auto;
+    min-height: 100svh;
+    padding-bottom: 240px;
+  }
+  .scene__camera {
+    position: relative;
+  }
+}
+
+/* ================= Эффекты (пар, искры, пузырьки, пламя) ================= */
+.fx {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.fx span {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.fx-steam span {
+  width: 18cqw;
+  height: 18cqw;
+  margin: -9cqw 0 0 -9cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.18) 38%, rgba(255, 255, 255, 0) 66%);
+  animation: steam-rise var(--d, 4s) linear var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+.fx-smoke span {
+  background: radial-gradient(circle, rgba(200, 188, 176, 0.5), rgba(160, 150, 140, 0.16) 40%, rgba(120, 110, 100, 0) 66%);
+}
+@keyframes steam-rise {
+  0% {
+    transform: translate(var(--x), 0) scale(calc(var(--s, 1) * 0.35));
+    opacity: 0;
+  }
+  18% {
+    opacity: var(--o, 0.5);
+  }
+  100% {
+    transform: translate(calc(var(--x) + var(--drift, 0px)), -30cqw) scale(calc(var(--s, 1) * 1.6));
+    opacity: 0;
+  }
+}
+
+.fx-sparks span {
+  width: var(--sz);
+  height: var(--sz);
+  border-radius: 50%;
+  background: #fff1c4;
+  box-shadow: 0 0 6px 1px rgba(255, 200, 90, 0.9);
+  animation: spark var(--d) cubic-bezier(0.2, 0.7, 0.4, 1) var(--delay) infinite;
+}
+.fx-sparks.is-hot span {
+  background: #ffcf6a;
+  box-shadow: 0 0 8px 2px rgba(255, 110, 20, 0.9);
+}
+@keyframes spark {
+  0% {
+    transform: translate(var(--x), 0) scale(1);
+    opacity: 1;
+  }
+  60% {
+    transform: translate(calc(var(--x) + var(--dx) * 0.75), var(--dy)) scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(var(--x) + var(--dx)), calc(var(--dy) * 0.4)) scale(0.3);
+    opacity: 0;
+  }
+}
+
+.fx-bubbles span {
+  width: var(--sz);
+  height: var(--sz);
+  margin: calc(var(--sz) / -2) 0 0 calc(var(--sz) / -2);
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.08) 60%);
+  animation: bubble var(--d) ease-in var(--delay) infinite;
+}
+@keyframes bubble {
+  0% {
+    transform: translate(var(--x), var(--y)) scale(0);
+    opacity: 0.9;
+  }
+  80% {
+    transform: translate(var(--x), calc(var(--y) - 0.6cqw)) scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(var(--x), calc(var(--y) - 0.8cqw)) scale(1.35);
+    opacity: 0;
+  }
+}
+
+.fx-flame span {
+  width: 3.4cqw;
+  height: 6.5cqw;
+  margin: -6.5cqw 0 0 -1.7cqw;
+  border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+  background: radial-gradient(ellipse at 50% 85%, #d9f1ff 0 14%, #3a8dff 30%, rgba(255, 150, 40, 0.9) 60%, rgba(255, 90, 20, 0) 75%);
+  transform-origin: 50% 100%;
+  translate: var(--x) 0;
+  animation: flicker var(--d) ease-in-out var(--delay) infinite alternate;
+  mix-blend-mode: screen;
+}
+@keyframes flicker {
+  from {
+    transform: scaleY(var(--h)) scaleX(1);
+  }
+  to {
+    transform: scaleY(calc(var(--h) * 0.68)) scaleX(1.12);
+  }
+}
+
+/* Мерцание углей в мангале */
+.coal {
+  animation: coal-glow 2.4s ease-in-out infinite alternate;
+}
+.coal:nth-child(3n) {
+  animation-delay: -0.8s;
+}
+.coal:nth-child(3n + 1) {
+  animation-delay: -1.6s;
+  animation-duration: 3.1s;
+}
+@keyframes coal-glow {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 1;
+  }
+}
